@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+
+{% block title %}Market Heatmap | HouseIQ Pro{% endblock %}
+
+{% block extra_head %}
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+{% endblock %}
+
+{% block content %}
+<div class="page-header" style="display: flex; justify-content: space-between; align-items: center;">
+    <div>
+        <h2><i class="fas fa-map-marked-alt"></i> Pan-India Market Heatmap</h2>
+        <p style="color:var(--text-secondary); margin-top:0.5rem;">Interactive view of city-wise average property values and hotspots.</p>
+    </div>
+    <div style="display: flex; gap: 1rem;">
+        <select id="heatmap-city" class="form-group" style="padding: 0.5rem 1rem; border-radius: 8px; border: 1px solid var(--border-color); background: var(--bg-elevated); color: var(--text-primary); outline: none;">
+            <option value="Mumbai">Mumbai</option>
+            <option value="Bangalore">Bangalore</option>
+            <option value="Delhi">Delhi</option>
+            <option value="Hyderabad">Hyderabad</option>
+            <option value="Chennai">Chennai</option>
+        </select>
+    </div>
+</div>
+
+<div class="card map-card" style="height: 600px; padding: 0.5rem;">
+    <div id="full-heatmap" style="height: 100%; width: 100%; border-radius: var(--radius-md);"></div>
+</div>
+
+<script>
+    // Inline loading logic to separate from main.js dependencies
+    document.addEventListener('DOMContentLoaded', () => {
+        const heatmapCoords = {
+            'Mumbai': [19.0760, 72.8777],
+            'Bangalore': [12.9716, 77.5946],
+            'Delhi': [28.7041, 77.1025],
+            'Hyderabad': [17.3850, 78.4867],
+            'Chennai': [13.0827, 80.2707]
+        };
+
+        const map = L.map('full-heatmap').setView(heatmapCoords['Mumbai'], 11);
+        L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
+            attribution: '&copy; OpenStreetMap contributors'
+        }).addTo(map);
+        
+        // Add some dummy dense markers for visual feedback
+        function addHeatSpots(cityCoords) {
+            // Remove existing layers roughly
+            map.eachLayer((layer) => {
+                if (layer instanceof L.Circle) map.removeLayer(layer);
+            });
+            for(let i=0; i<30; i++) {
+                const lat = cityCoords[0] + (Math.random() - 0.5) * 0.2;
+                const lng = cityCoords[1] + (Math.random() - 0.5) * 0.2;
+                L.circle([lat, lng], {
+                    color: 'var(--accent-purple)',
+                    fillColor: '#5e6ad2',
+                    fillOpacity: 0.4,
+                    radius: 500 + Math.random() * 1500
+                }).addTo(map);
+            }
+        }
+        
+        addHeatSpots(heatmapCoords['Mumbai']);
+
+        document.getElementById('heatmap-city').addEventListener('change', (e) => {
+            const coords = heatmapCoords[e.target.value];
+            map.flyTo(coords, 11, {duration: 1.5});
+            setTimeout(() => addHeatSpots(coords), 1500);
+        });
+    });
+</script>
+{% endblock %}

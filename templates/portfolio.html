@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+
+{% block title %}Saved Portfolio | HouseIQ Pro{% endblock %}
+
+{% block content %}
+<div class="page-header" style="display: flex; justify-content: space-between; align-items: center;">
+    <div>
+        <h2><i class="fas fa-folder-open"></i> Saved Portfolio</h2>
+        <p style="color:var(--text-secondary); margin-top:0.5rem;">Access and manage your previously analyzed properties.</p>
+    </div>
+    <div>
+        <button class="btn primary-btn"><i class="fas fa-download"></i> Export CSV</button>
+    </div>
+</div>
+
+<div class="card" style="padding: 0;">
+    <div style="overflow-x: auto;">
+        <table style="width: 100%; border-collapse: collapse; text-align: left;">
+            <thead>
+                <tr style="border-bottom: 1px solid var(--border-color); background: rgba(0,0,0,0.02);">
+                    <th style="padding: 1.5rem 2rem; color: var(--text-secondary); font-weight: 500;">Location</th>
+                    <th style="padding: 1.5rem 1rem; color: var(--text-secondary); font-weight: 500;">Details</th>
+                    <th style="padding: 1.5rem 1rem; color: var(--text-secondary); font-weight: 500;">Est. Price</th>
+                    <th style="padding: 1.5rem 1rem; color: var(--text-secondary); font-weight: 500;">Est. Rent</th>
+                    <th style="padding: 1.5rem 2rem; color: var(--text-secondary); font-weight: 500; text-align:right;">Actions</th>
+                </tr>
+            </thead>
+            <tbody id="portfolio-body">
+                <!-- Data populated dynamically via JS (localStorage) -->
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const tbody = document.getElementById('portfolio-body');
+        const history = JSON.parse(localStorage.getItem('saved_portfolio') || '[]');
+        
+        if (history.length === 0) {
+            tbody.innerHTML = `<tr><td colspan="5" style="padding: 3rem; text-align:center; color: var(--text-secondary);">No saved properties yet. Run an analysis on the dashboard and click 'Save to Portfolio'.</td></tr>`;
+            return;
+        }
+        
+        const fmtRs = (num) => new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR', maximumSignificantDigits: 4, notation: "compact" }).format(num);
+        
+        history.reverse().forEach((item, index) => {
+            const tr = document.createElement('tr');
+            tr.style.borderBottom = '1px solid var(--border-color)';
+            tr.innerHTML = `
+                <td style="padding: 1.5rem 2rem;">
+                    <strong>${item.locality}</strong><br>
+                    <small style="color:var(--text-secondary)">${item.city}</small>
+                </td>
+                <td style="padding: 1.5rem 1rem;">
+                    ${item.area} sqft • ${item.bedrooms} Bed
+                </td>
+                <td style="padding: 1.5rem 1rem; font-weight: 600; color: var(--accent-purple);">
+                    ${fmtRs(item.price)}
+                </td>
+                <td style="padding: 1.5rem 1rem; font-weight: 600; color: var(--accent-green);">
+                    ${fmtRs(item.rent)}/mo
+                </td>
+                <td style="padding: 1.5rem 2rem; text-align:right;">
+                    <button class="icon-btn del-btn" data-index="${index}" style="color: #ef4444;"><i class="fas fa-trash"></i></button>
+                </td>
+            `;
+            tbody.appendChild(tr);
+        });
+        
+        document.querySelectorAll('.del-btn').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                const idx = history.length - 1 - e.currentTarget.getAttribute('data-index');
+                history.splice(idx, 1);
+                localStorage.setItem('saved_portfolio', JSON.stringify(history));
+                window.location.reload();
+            });
+        });
+    });
+</script>
+{% endblock %}
