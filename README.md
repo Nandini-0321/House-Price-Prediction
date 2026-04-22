@@ -1,4 +1,4 @@
-# 🏠 HouseIQ Pro  
+# 🏠 HouseIQ 
 ### _AI-Powered Real Estate Intelligence & Investment Analytics_
 
 <p align="center">
@@ -6,9 +6,9 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/github/stars/Nandini-0321/HouseIQ-Pro?style=for-the-badge" />
-  <img src="https://img.shields.io/github/forks/Nandini-0321/HouseIQ-Pro?style=for-the-badge" />
-  <img src="https://img.shields.io/github/license/Nandini-0321/HouseIQ-Pro?style=for-the-badge" />
+  <img src="https://img.shields.io/github/stars/Nandini-0321/House-Price-Prediction?style=for-the-badge" />
+  <img src="https://img.shields.io/github/forks/Nandini-0321/House-Price-Prediction?style=for-the-badge" />
+  <img src="https://img.shields.io/github/license/Nandini-0321/House-Price-Prediction?style=for-the-badge" />
 </p>
 
 <p align="center">
@@ -70,7 +70,7 @@ Beyond simple price estimation, HouseIQ Pro provides investment scoring, ROI ana
 ## 📂 Project Structure
 
 ```text
-HouseIQ-Pro/
+House-Price-Prediction/
 │── app.py                 # Main Flask app & APIs
 │── model_training.py      # ML training pipeline
 │── services/
@@ -110,8 +110,8 @@ HouseIQ-Pro/
 
 ### 1️⃣ Clone the Repository
 ```bash
-git clone https://github.com/Nandini-0321/HouseIQ-Pro.git
-cd HouseIQ-Pro
+git clone https://github.com/Nandini-0321/House-Price-Prediction.git
+cd House-Price-Prediction
 ```
 
 ### 2️⃣ Create Virtual Environment
